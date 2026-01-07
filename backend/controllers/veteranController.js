@@ -12,6 +12,18 @@ exports.getProfile = async (req, res) => {
   }
 };
 
+// GET ALL VETERANS
+exports.getAllVeterans = async (req, res) => {
+  try {
+    const veterans = await User.find({ role: "veteran" });
+    res.status(200).json(veterans);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+
+
 // UPDATE Veteran Profile
 exports.updateProfile = async (req, res) => {
   try {

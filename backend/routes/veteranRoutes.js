@@ -8,4 +8,6 @@ router.get("/:id", getProfile);
 // Update profile by ID
 router.put("/:id", updateProfile);
 
+router.get("/all", getAllVeterans);
+
 module.exports = router;
