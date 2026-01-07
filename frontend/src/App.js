@@ -13,26 +13,81 @@ function App() {
   });
 
   return (
-    <Router>
-      <nav className="navbar navbar-expand navbar-light bg-light">
-        <Link className="navbar-brand ms-3" to="/">VeteranMeet</Link>
-        <div className="ms-auto me-3">
-          <Link className="btn btn-outline-primary me-2" to="/register">Register</Link>
-          <Link className="btn btn-outline-success" to="/login">Login</Link>
+  <Router>
+    {/* NAVBAR */}
+    <nav
+      className="navbar navbar-expand-lg py-3"
+      style={{
+        background: "linear-gradient(135deg, #1E3A8A, #3B82F6)",
+        boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
+        borderRadius: "0 0 14px 14px",
+      }}
+    >
+      <div className="container">
+        <Link
+          className="navbar-brand fw-bold text-white fs-4"
+          to="/"
+          style={{ letterSpacing: "1px" }}
+        >
+          🎖 VeteranMeet
+        </Link>
+
+        <div className="ms-auto d-flex gap-2">
+          <Link
+            className="btn btn-outline-light fw-bold"
+            to="/register"
+            style={{
+              borderRadius: "50px",
+              transition: "transform 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
+            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+          >
+            Register
+          </Link>
+
+          <Link
+            className="btn btn-light text-primary fw-bold"
+            to="/login"
+            style={{
+              borderRadius: "50px",
+              transition: "transform 0.2s ease",
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
+            onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
+          >
+            Login
+          </Link>
         </div>
-      </nav>
+      </div>
+    </nav>
 
-      <Routes>
-        <Route path="/" element={<Login setUser={setUser} />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login setUser={setUser} />} />
-        <Route path="/" element={<h3 className="text-center mt-5">Welcome to VeteranMeet</h3>} />
-        <Route path="/dashboard" element={user ? <Dashboard user={user} /> : <Login setUser={setUser} />} />
-       
+    {/* ROUTES */}
+    <Routes>
+      <Route
+        path="/"
+        element={
+          user ? <Dashboard user={user} /> : <Login setUser={setUser} />
+        }
+      />
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login setUser={setUser} />} />
+      <Route
+        path="/dashboard"
+        element={user ? <Dashboard user={user} /> : <Login setUser={setUser} />}
+      />
+      <Route
+        path="*"
+        element={
+          <div className="text-center mt-5">
+            <h3 className="text-muted">Page Not Found</h3>
+          </div>
+        }
+      />
+    </Routes>
+  </Router>
+);
 
-      </Routes>
-    </Router>
-  );
 }
 
 export default App;
