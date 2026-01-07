@@ -1,3 +1,4 @@
+const eventRoutes = require("./routes/eventRoutes");
 const veteranRoutes = require("./routes/veteranRoutes");
 const authRoutes = require("./routes/authRoutes");
 const express = require("express");
@@ -24,8 +25,8 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.log(err));
 
 app.use("/api/auth", authRoutes);
-
 app.use("/api/veteran", veteranRoutes);
+app.use("/api/events", eventRoutes);
 
 
 app.listen(PORT, () => {
