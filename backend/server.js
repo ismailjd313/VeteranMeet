@@ -1,3 +1,5 @@
+const followRoutes = require("./routes/followRoutes");
+const postRoutes = require("./routes/postRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const veteranRoutes = require("./routes/veteranRoutes");
 const authRoutes = require("./routes/authRoutes");
@@ -27,6 +29,8 @@ mongoose.connect(process.env.MONGO_URI)
 app.use("/api/auth", authRoutes);
 app.use("/api/veteran", veteranRoutes);
 app.use("/api/events", eventRoutes);
+app.use("/api/posts", postRoutes);
+app.use("/api/follow", followRoutes);
 
 
 app.listen(PORT, () => {
