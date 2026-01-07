@@ -15,10 +15,11 @@ exports.getProfile = async (req, res) => {
 // GET ALL VETERANS
 exports.getAllVeterans = async (req, res) => {
   try {
-    const veterans = await User.find({ role: "veteran" });
+    const veterans = await User.find({ role: "veteran" }).select("-password");
     res.status(200).json(veterans);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch (error) {
+    console.error("Error fetching veterans:", error);
+    res.status(500).json({ message: "Failed to fetch veterans" });
   }
 };
 
